@@ -1,0 +1,87 @@
+@import "tailwindcss";
+@import "../styles/theme.css";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-open-sans);
+  --font-display: var(--font-montserrat);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-open-sans), Arial, Helvetica, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-montserrat), var(--font-open-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Global keyframes for animations */
+@keyframes fadeIn { 
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes modalIn { to { opacity: 1; transform: translateY(0) } }
+
+.animate-fadeIn {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+/* Smooth color transitions helpers */
+.transition-colors, .transition-all {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-duration: 300ms;
+}
+
+/* Utility: force Open Sans in a scope (overrides heading default) */
+.font-open {
+  font-family: var(--font-open-sans), Arial, Helvetica, sans-serif;
+}
+.font-open h1,
+.font-open h2,
+.font-open h3,
+.font-open h4,
+.font-open h5,
+.font-open h6 {
+  font-family: var(--font-open-sans), Arial, Helvetica, sans-serif;
+}
+
+/* auth routes use a dedicated layout; no CSS hacks needed */
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  html:not(.light) {
+    color-scheme: dark;
+  }
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html.light {
+  color-scheme: light;
+}
+
+/* Focus rings for accessibility */
+a:focus-visible,
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #FF5A22;
+  outline-offset: 2px;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
